@@ -9,12 +9,14 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+Polywire is a programmable protocol emulator ASIC targeting Tiny Tapeout IHP 130nm (`sg13cmos5l`, `8x4` tiles) for the Jane Street Protocol Emulator ASIC Competition.
+
+Currently running initial baseline synthesis and area calibration (`tt_um_rj905_polywire`).
 
 ## How to test
 
-Explain how to use your project
+Run the cocotb testbench in `test/` using `make`.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None required for baseline simulation; Tiny Tapeout demo board for silicon bring-up.
