@@ -21,7 +21,8 @@
 `default_nettype none
 
 module pio_engine #(
-    parameter integer IMEM_DEPTH = 128
+    parameter integer IMEM_DEPTH = 128,
+    parameter integer IMEM_AW    = 7
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -116,8 +117,8 @@ module pio_engine #(
   reg        tick_waiting;
 
   // Instruction fetch (zero-latency combinational DFF read mux)
-  wire [7:0]  pc_safe  = ({24'd0, pc} < IMEM_DEPTH) ? pc : 8'd0;
-  wire [15:0] instr    = imem[pc_safe];
+  wire [IMEM_AW-1:0] pc_safe  = ({24'd0, pc} < IMEM_DEPTH) ? pc[IMEM_AW-1:0] : {IMEM_AW{1'b0}};
+  wire [15:0]        instr    = imem[pc_safe];
   wire [3:0]  op       = instr[15:12];
   wire [2:0]  f_a      = instr[11:9];
   wire [4:0]  f_b      = instr[8:4];
@@ -230,7 +231,7 @@ module pio_engine #(
       // Halted-only loader writes (F6)
       if (!running_o) begin
         if (imem_we_i && ({24'd0, addr_i} < IMEM_DEPTH)) begin
-          imem[addr_i] <= wdata_i;
+          imem[addr_i[IMEM_AW-1:0]] <= wdata_i;
         end
         if (side_we_i && (addr_i < 8'd8)) begin
           side_tbl[addr_i[2:0]] <= wdata_i;
