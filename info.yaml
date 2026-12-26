@@ -18,39 +18,46 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "input_sync_edge.v"
+    - "open_drain_guard.v"
+    - "pin_arbiter.v"
+    - "dual_mode_timer.v"
+    - "fifo_4x16.v"
+    - "spi_loader.v"
+    - "pio_engine.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "IN0"
-  ui[1]: "IN1"
-  ui[2]: "IN2"
-  ui[3]: "IN3"
-  ui[4]: "IN4"
-  ui[5]: "IN5"
-  ui[6]: "IN6"
-  ui[7]: "IN7"
+  ui[0]: "HOST_CS_N"
+  ui[1]: "HOST_SCK"
+  ui[2]: "HOST_MOSI"
+  ui[3]: "AUX_IN0"
+  ui[4]: "AUX_IN1"
+  ui[5]: "AUX_IN2"
+  ui[6]: "AUX_IN3"
+  ui[7]: "AUX_IN4"
 
   # Outputs
-  uo[0]: "OUT0"
-  uo[1]: "OUT1"
-  uo[2]: "OUT2"
-  uo[3]: "OUT3"
-  uo[4]: "OUT4"
-  uo[5]: "OUT5"
-  uo[6]: "OUT6"
-  uo[7]: "OUT7"
+  uo[0]: "HOST_MISO"
+  uo[1]: "IRQ_RX_NEMPTY"
+  uo[2]: "IRQ_TX_NFULL"
+  uo[3]: "FAULT_ANY"
+  uo[4]: "ENG0_READY"
+  uo[5]: "ENG1_READY"
+  uo[6]: "ENG0_RUN"
+  uo[7]: "ENG1_RUN"
 
   # Bidirectional pins
-  uio[0]: "IO0"
-  uio[1]: "IO1"
-  uio[2]: "IO2"
-  uio[3]: "IO3"
-  uio[4]: "IO4"
-  uio[5]: "IO5"
-  uio[6]: "IO6"
-  uio[7]: "IO7"
+  uio[0]: "PROTO_IO0"
+  uio[1]: "PROTO_IO1"
+  uio[2]: "PROTO_IO2"
+  uio[3]: "PROTO_IO3"
+  uio[4]: "PROTO_IO4"
+  uio[5]: "PROTO_IO5"
+  uio[6]: "PROTO_IO6"
+  uio[7]: "PROTO_IO7"
 
 # Do not change!
 yaml_version: 6
